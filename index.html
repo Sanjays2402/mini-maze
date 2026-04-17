@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Mini-Maze — generate & solve</title>
+<link rel="stylesheet" href="style.css"/>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🗺️</text></svg>"/>
+</head>
+<body>
+<header>
+  <div class="brand">🗺️ <strong>Mini-Maze</strong></div>
+  <div class="spacer"></div>
+  <div class="stat-chip">Cells: <span id="stat-cells">—</span></div>
+  <div class="stat-chip">Visited: <span id="stat-visited">—</span></div>
+  <div class="stat-chip">Path: <span id="stat-path">—</span></div>
+</header>
+
+<main>
+  <aside class="panel">
+    <h3>Generate</h3>
+    <div class="ctrl">
+      <label>Size</label>
+      <input id="size" type="range" min="8" max="60" value="25"/>
+      <span id="size-v" class="val">25</span>
+    </div>
+    <div class="ctrl">
+      <label>Algorithm</label>
+      <select id="gen-algo">
+        <option value="dfs">Recursive backtracker (DFS)</option>
+        <option value="prim">Prim's</option>
+        <option value="kruskal">Kruskal's</option>
+      </select>
+    </div>
+    <button id="gen" class="btn primary">Generate</button>
+
+    <h3>Solve</h3>
+    <div class="ctrl">
+      <label>Algorithm</label>
+      <select id="solve-algo">
+        <option value="astar">A* (fastest)</option>
+        <option value="bfs">BFS (shortest)</option>
+        <option value="dfs">DFS (winds around)</option>
+      </select>
+    </div>
+    <div class="ctrl">
+      <label>Speed</label>
+      <input id="speed" type="range" min="1" max="100" value="60"/>
+      <span id="speed-v" class="val">60</span>
+    </div>
+    <button id="solve" class="btn">Solve</button>
+    <button id="stop" class="btn ghost">Stop</button>
+
+    <div class="legend">
+      <div><span class="sw start"></span> Start</div>
+      <div><span class="sw end"></span> End</div>
+      <div><span class="sw visit"></span> Visited</div>
+      <div><span class="sw frontier"></span> Frontier</div>
+      <div><span class="sw path"></span> Final path</div>
+    </div>
+  </aside>
+
+  <canvas id="maze"></canvas>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
